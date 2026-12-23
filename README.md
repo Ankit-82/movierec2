@@ -1,61 +1,40 @@
-# 🎬 Movie Recommender System  
+# 🎬 Movie Recommender
 
-> A Machine Learning based Movie Recommendation Web App built using **Streamlit**.
+A content-based movie recommender built with Python and Streamlit.
 
----
+**[Try the live app](https://ankit-movie.streamlit.app/)**
 
-## 👨‍💻 Developer  
-**Ankit**
+## Features
+- Search any movie in the dataset, or let the app pick one
+- 5, 10 or 15 recommendations with poster, year, rating and overview
+- "More like this" to keep exploring from any result
+- Cinematic backdrop, trailer link, hover overviews and a per-session watchlist
 
----
+## How it works
+1. Each movie has a preprocessed `tags` text field.
+2. `TfidfVectorizer` turns the tags into vectors, giving common words less weight.
+3. Cosine similarity ranks all other movies against your choice.
+4. Posters and details come from the TMDB API.
 
-## 🚀 Live Demo  
-[(https://ankit-movie.streamlit.app/)]
+## Run locally
+```bash
+git clone https://github.com/Ankit-82/movierec2.git
+cd movierec2
+pip install -r requirements.txt
+```
+Create `.streamlit/secrets.toml` (never commit it):
+```toml
+TMDB_API_KEY = "your_key_here"
+```
+Then run `streamlit run app.py`.
 
----
+On Streamlit Community Cloud, add the same line under the app's **Settings → Secrets**.
 
-## 📌 About The Project  
+## Limitations
+- Recommendations use text similarity only, not viewers' ratings or history.
+- Only movies in the bundled dataset can be searched.
 
-This is a **Content-Based Movie Recommendation System** that suggests similar movies based on user selection.  
+## Author
+[Ankit](https://github.com/Ankit-82)
 
-The app:
-- Takes a movie name as input  
-- Computes similarity using ML  
-- Fetches posters using TMDB API  
-- Displays top 5 recommended movies  
-
-Built with ❤️ using Python & Machine Learning.
-
----
-
-## 🧠 How It Works  
-
-1. Movie dataset is preprocessed.
-2. Text features are vectorized using `CountVectorizer`.
-3. Cosine similarity is calculated.
-4. Top 5 most similar movies are recommended.
-5. Posters are fetched dynamically via TMDB API.
-
----
-
-## 🛠️ Tech Stack  
-
-| Technology | Icon |
-|------------|------|
-| Python | 🐍 |
-| Streamlit | 🚀 |
-| Pandas | 🐼 |
-| NumPy | 🔢 |
-| Scikit-Learn | 🤖 |
-| Requests | 🌐 |
-
----
-
-## 📦 Packages Used  
-
-```txt
-streamlit
-pandas
-numpy
-scikit-learn
-requests
+*This product uses the TMDB API but is not endorsed or certified by TMDB.*
